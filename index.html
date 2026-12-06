@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Welcome Global Pay</title>
+    <style>
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
+            background: #eceff1; 
+            display: flex; 
+            justify-content: center; 
+            margin: 0;
+            padding: 0;
+            color: #333; 
+            min-height: 100vh;
+        }
+
+        .phone-mockup { 
+            width: 100%; 
+            max-width: 450px; 
+            min-height: 100vh;
+            background: #ffffff; 
+            overflow-x: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15); 
+            position: relative; 
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* FIRST PAGE: COMPACT PREMIUM WELCOME GLOBAL PAY */
+        #startPage {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background: linear-gradient(180deg, #f8faff 0%, #ffffff 45%);
+        }
+
+        .welcome-hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3c72 55%, #2563eb 100%);
+            color: #ffffff;
+            padding: 24px 20px 22px;
+            text-align: center;
+            border-bottom-left-radius: 22px;
+            border-bottom-right-radius: 22px;
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.18);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-hero::after {
+            content: "";
+            position: absolute;
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            top: -55px;
+            right: -35px;
+        }
+
+        .welcome-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            padding: 4px 11px;
+            border-radius: 999px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .welcome-title {
+            margin: 0;
+            font-size: 22px;
+            font-weight: 900;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            line-height: 1.2;
+        }
+
+        .welcome-subtitle {
+            margin: 6px 0 0;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #bfdbfe;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+
+        .start-card-wrap {
+            padding: 26px 22px 16px;
+        }
+
+        .premium-input-card {
+            background: #ffffff;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 14px 16px;
+            box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            position: relative;
+        }
+
+        .premium-input-card:focus-within {
+            border-color: #2563eb;
+            box-shadow: 0 10px 24px rgba(37, 99, 235, 0.12);
+        }
+
+        .premium-input-card.is-valid {
+            border-color: #16a34a;
+            box-shadow: 0 10px 24px rgba(22, 163, 74, 0.12);
+        }
+
+        .premium-input-card.is-error {
+            border-color: #dc2626;
+            box-shadow: 0 10px 24px rgba(220, 38, 38, 0.1);
+        }
+
+        .premium-input-card label {
+            display: block;
+            font-size: 10.5px;
+            font-weight: 800;
+            color: #64748b;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .input-row-inline {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .input-row-inline input {
+            flex: 1;
+            border: none;
+            outline: none;
+            background: transparent;
+            font-size: 17px;
+            font-weight: 800;
+            color: #0f172a;
+            letter-spacing: 0.5px;
+        }
+
+        .acc-check-badge {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: #16a34a;
+            color: #ffffff;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 900;
+            flex-shrink: 0;
+            box-shadow: 0 4px 10px rgba(22, 163, 74, 0.28);
+        }
+
+        .premium-input-card.is-valid .acc-check-badge {
+            display: inline-flex;
+        }
+
+        .start-error-box {
+            display: none;
+            margin-top: 12px;
+            padding: 11px 14px;
+            border-radius: 12px;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #b91c1c;
+            font-size: 12px;
+            font-weight: 700;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .start-error-box.show {
+            display: flex;
+        }
+
+        .start-continue-btn {
+            margin-top: 18px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2563eb 100%);
+            color: #ffffff;
+            width: 100%;
+            border: none;
+            padding: 17px;
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28);
+            transition: transform 0.15s ease, opacity 0.2s ease;
+        }
+
+        .start-continue-btn:active:not(:disabled) {
+            transform: scale(0.99);
+        }
+
+        .start-continue-btn:disabled {
+            background: #cbd5e1;
+            color: #64748b;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        /* SECOND PAGE: ACCOUNT, SENDER & AMOUNT DETAILS */
+        #detailsPage {
+            display: none;
+            flex-direction: column;
+            min-height: 100vh;
+            background: #ffffff;
+        }
+
+        .top-bar-nav {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #ffffff;
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-weight: 800;
+            font-size: 14px;
+        }
+
+        .back-link-btn {
+            background: rgba(255, 255, 255, 0.18);
+            color: #ffffff;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .blue-bg { 
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); 
+            height: 110px; 
+            flex-shrink: 0; 
+        }
+        
+        .user-card { 
+            background: white; 
+            width: 88%; 
+            margin: -60px auto 0; 
+            border-radius: 20px; 
+            text-align: center; 
+            padding: 20px 15px; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08); 
+            position: relative; 
+            z-index: 5;
+        }
+
+        .pfp { 
+            width: 80px; 
+            height: 80px; 
+            border-radius: 50%; 
+            border: 4px solid white; 
+            margin-top: -60px; 
+            background: #f0f0f0; 
+            object-fit: cover;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .verified-badge {
+            background-color: #4caf50 !important;
+            color: white !important;
+            width: 16px;
+            height: 16px;
+            border-radius: 50% !important; 
+            font-size: 10px;
+            margin-left: 6px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            vertical-align: middle;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(76, 175, 80, 0.3);
+            line-height: 1;
+        }
+
+        .balance-label { font-size: 12px; color: #888; margin-top: 12px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+        .balance-amt { font-size: 28px; font-weight: 800; color: #1b5e20; margin-top: 4px; }
+
+        .form { padding: 24px 25px 10px; }
+
+        .box { 
+            border: 1px solid #e0e0e0; 
+            border-radius: 12px; 
+            padding: 12px 15px; 
+            margin-bottom: 15px; 
+            background: #fafafa;
+        }
+        .box label { font-size: 11px; color: #888; display: block; margin-bottom: 4px; font-weight: bold; text-transform: uppercase; }
+        .box input { border: none; width: 100%; outline: none; font-size: 16px; font-weight: 700; background: transparent; color: #222; }
+        
+        #error-msg { color: #d32f2f; font-size: 12px; font-weight: bold; margin-bottom: 12px; display: none; text-align: center; }
+
+        .res { 
+            padding: 15px; 
+            border-radius: 12px; 
+            margin-bottom: 22px; 
+            font-size: 15px; 
+            font-weight: 700; 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            background: #f1f8e9; color: #2e7d32; border: 1px solid #dcedc8;
+        }
+        
+        .btn { 
+            background: linear-gradient(to right, #283593, #3f51b5); 
+            color: white; 
+            width: 100%; 
+            border: none; 
+            padding: 18px; 
+            border-radius: 15px; 
+            font-size: 16px; 
+            font-weight: 800; 
+            cursor: pointer; 
+            text-transform: uppercase; 
+            box-shadow: 0 6px 20px rgba(40, 53, 147, 0.3);
+        }
+        .btn:disabled { background: #cfd8dc; color: #90a4ae; cursor: not-allowed; box-shadow: none; }
+
+        .premium-footer {
+            padding: 15px 22px;
+            margin-top: auto;
+            background: #fdfdfd;
+        }
+
+        .security-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #fff;
+            padding: 11px 12px;
+            border-radius: 11px;
+            border: 1px solid #eef2f6;
+            margin-bottom: 10px;
+        }
+
+        .badge-text h4 { margin: 0; font-size: 12px; color: #1e293b; }
+        .badge-text p { margin: 2px 0 0; font-size: 10px; color: #64748b; }
+
+        /* Overlays */
+        #overlay { 
+            display: none; 
+            position: absolute; 
+            top: 0; left: 0; 
+            width: 100%; height: 100%; 
+            background: #ffffff; 
+            z-index: 100; 
+            flex-direction: column;
+            box-sizing: border-box;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+        #overlay.active { opacity: 1; }
+
+        .gateway-container {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            padding: 40px 20px;
+            text-align: center;
+            background: #ffffff;
+            color: #333333;
+        }
+
+        .phonepe-brand {
+            position: absolute;
+            top: 40px;
+            font-size: 16px;
+            font-weight: 800;
+            color: #5f259f;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .processing-icon-container {
+            position: relative;
+            width: 150px; height: 150px;
+            margin-bottom: 35px;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .processing-pulse {
+            position: absolute;
+            width: 100%; height: 100%;
+            border-radius: 50%;
+            background: rgba(95, 37, 159, 0.12);
+            animation: pulse-large 1.5s cubic-bezier(0.215, 0.610, 0.355, 1) infinite;
+        }
+
+        .processing-circle {
+            width: 90px; height: 90px;
+            background: #5f259f;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 40px; color: white; z-index: 2;
+            box-shadow: 0 10px 25px rgba(95, 37, 159, 0.3);
+        }
+
+        .processing-spinner {
+            position: absolute;
+            width: 120px; height: 120px;
+            border: 5px solid #f3e5f5;
+            border-top: 5px solid #5f259f;
+            border-right: 5px solid #5f259f;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        .gateway-title { font-size: 28px; font-weight: 900; color: #111; margin-bottom: 12px; }
+        .gateway-subtitle { font-size: 15px; color: #555; margin-bottom: 50px; font-weight: 600; }
+
+        @keyframes pulse-large {
+            0% { transform: scale(0.7); opacity: 1; }
+            100% { transform: scale(1.4); opacity: 0; }
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .receipt-popup { 
+            display: none;
+            flex-direction: column;
+            height: 100%;
+            background: #f8fafc;
+            box-sizing: border-box;
+            overflow-y: auto;
+            padding: 15px;
+        }
+
+        .receipt-card-container {
+            background: #ffffff;
+            margin: 10px 0;
+            border-radius: 14px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+        }
+
+        .info-bar {
+            background-color: #eff6ff; color: #1e40af;
+            padding: 10px 16px; font-weight: 700; font-size: 12px;
+            display: flex; justify-content: space-between;
+            border-bottom: 1px solid #dbeafe;
+        }
+
+        .receipt-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+        .receipt-table td { padding: 9px 16px; font-size: 13px; color: #333; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+        .label { font-weight: 700; width: 45%; color: #64748b; text-transform: uppercase; font-size: 11px; text-align: left; }
+        .value { text-align: left; font-weight: 700; width: 55%; color: #0f172a; word-wrap: break-word; }
+
+        .tap-close-banner {
+            background: linear-gradient(to right, #1d4ed8, #2563eb); color: white;
+            text-align: center; padding: 16px;
+            font-size: 14px; font-weight: 800; letter-spacing: 1px;
+            cursor: pointer; text-transform: uppercase; 
+            border-radius: 14px;
+            margin: 15px 0 35px 0;
+            box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
+        }
+
+        .kyc-container {
+            display: none;
+            flex-direction: column;
+            height: 100%;
+            padding: 20px;
+            background: #ffffff;
+            box-sizing: border-box;
+            overflow-y: auto;
+        }
+
+        .kyc-top-bar {
+            background: #111827; color: white;
+            padding: 8px 14px; border-radius: 30px;
+            display: flex; align-items: center; justify-content: space-between;
+            margin-bottom: 12px;
+        }
+        .kyc-brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 12px; }
+        .kyc-secure-pill { background: #2563eb; color: white; padding: 2px 8px; border-radius: 12px; font-size: 10px; font-weight: 700; }
+        .kyc-encrypted { color: #34d399; font-size: 11px; font-weight: 600; }
+
+        .kyc-steps-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .step-badge { background: #e0f2fe; color: #0369a1; padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 800; }
+        .kyc-subheading { font-size: 11px; color: #6b7280; font-weight: 600; }
+
+        .kyc-title { font-size: 20px; font-weight: 900; color: #111827; margin: 4px 0; }
+        .kyc-desc { font-size: 12px; color: #4b5563; line-height: 1.3; margin-bottom: 12px; }
+
+        .uidai-box {
+            background: #f3f4f6; border: 1px solid #e5e7eb;
+            padding: 10px 12px; border-radius: 10px;
+            display: flex; align-items: center; gap: 8px;
+            font-size: 11px; color: #374151; font-weight: 600; margin-bottom: 15px;
+        }
+
+        .kyc-input-group { margin-bottom: 12px; text-align: left; position: relative; }
+        .kyc-input-group label { display: block; font-size: 10px; font-weight: 800; color: #374151; margin-bottom: 4px; }
+
+        .kyc-input-field {
+            border: 1px solid #d1d5db; border-radius: 12px;
+            padding: 12px 40px 12px 14px; font-size: 15px; font-weight: 700;
+            color: #1f2937; width: 100%; box-sizing: border-box;
+            background: #ffffff; outline: none; letter-spacing: 1px;
+        }
+        .kyc-input-field:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); }
+
+        .input-tick {
+            position: absolute;
+            right: 12px;
+            top: 32px;
+            width: 22px;
+            height: 22px;
+            background: #10b981;
+            color: white;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .kyc-input-group.valid .input-tick { display: flex; }
+
+        .kyc-proceed-btn {
+            background: linear-gradient(to right, #1d4ed8, #2563eb);
+            color: white; width: 100%; border: none; padding: 16px;
+            border-radius: 14px; font-size: 14px; font-weight: 800;
+            cursor: pointer; text-transform: uppercase;
+            box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35); 
+            margin-top: 35px;
+            margin-bottom: 35px;
+        }
+
+        .thumb-container {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            padding: 30px 20px;
+            background: #ffffff;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        .thumb-scanner-box {
+            position: relative;
+            width: 140px;
+            height: 140px;
+            margin: 30px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .thumb-pulse-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: rgba(37, 99, 235, 0.15);
+            animation: thumbGlow 1.8s infinite ease-in-out;
+        }
+
+        .thumb-pulse-ring:nth-child(2) { animation-delay: 0.9s; }
+
+        @keyframes thumbGlow {
+            0% { transform: scale(0.8); opacity: 1; }
+            100% { transform: scale(1.6); opacity: 0; }
+        }
+
+        .thumb-icon-circle {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, #1d4ed8, #2563eb);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 45px;
+            color: white;
+            z-index: 2;
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.4);
+            transition: transform 0.2s;
+        }
+        .thumb-icon-circle:active { transform: scale(0.95); }
+
+        .thumb-title { font-size: 22px; font-weight: 900; color: #111827; margin-bottom: 10px; }
+        .thumb-desc { font-size: 13px; color: #6b7280; line-height: 1.4; margin-bottom: 30px; font-weight: 600; }
+
+        .modal-overlay {
+            display: none; position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.68);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            align-items: center; justify-content: center; padding: 20px; box-sizing: border-box;
+        }
+        .modal-box {
+            background: white; width: 100%; max-width: 360px;
+            border-radius: 24px; padding: 28px 22px; text-align: center;
+            box-shadow: 0 24px 48px rgba(15, 23, 42, 0.28);
+            animation: popIn 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.85); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .modal-icon-error {
+            width: 68px; height: 68px; background: #fee2e2; color: #dc2626;
+            font-size: 32px; border-radius: 50%; display: flex;
+            align-items: center; justify-content: center; margin: 0 auto 16px; font-weight: 900;
+        }
+        .modal-title { font-size: 20px; font-weight: 900; color: #111827; margin-bottom: 10px; }
+        .modal-desc { font-size: 13.5px; color: #4b5563; line-height: 1.5; margin-bottom: 20px; font-weight: 600; }
+        .modal-btn {
+            background: #283593; color: white; width: 100%; border: none;
+            padding: 15px; border-radius: 14px; font-size: 14px; font-weight: 800;
+            cursor: pointer; text-transform: uppercase;
+            box-shadow: 0 4px 15px rgba(40, 53, 147, 0.3);
+        }
+        .modal-btn-error { background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%) !important; box-shadow: 0 6px 18px rgba(220, 38, 38, 0.32) !important; }
+
+        /* PREMIUM TAX WARNING MODAL */
+        .tax-modal-card {
+            background: linear-gradient(180deg, #ffffff 0%, #fffafa 100%);
+            width: 100%;
+            max-width: 375px;
+            border-radius: 26px;
+            padding: 26px 22px 22px;
+            text-align: center;
+            box-shadow: 0 26px 60px rgba(15, 23, 42, 0.35);
+            border: 1px solid #fee2e2;
+            animation: popIn 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .tax-badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #fef2f2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 10.5px;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .tax-warning-icon {
+            width: 66px;
+            height: 66px;
+            margin: 0 auto 14px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            box-shadow: 0 12px 24px rgba(220, 38, 38, 0.28);
+        }
+
+        .tax-modal-title {
+            margin: 0 0 8px;
+            font-size: 20px;
+            font-weight: 900;
+            color: #0f172a;
+        }
+
+        .tax-warning-note {
+            background: #fef2f2;
+            border-left: 4px solid #dc2626;
+            border-radius: 12px;
+            padding: 12px 14px;
+            text-align: left;
+            font-size: 12.5px;
+            line-height: 1.48;
+            color: #7f1d1d;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .tax-due-box {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3c72 100%);
+            color: #ffffff;
+            border-radius: 18px;
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.18);
+        }
+
+        .tax-due-label {
+            font-size: 10.5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #bfdbfe;
+            font-weight: 700;
+        }
+
+        .tax-due-amount {
+            font-size: 28px;
+            font-weight: 900;
+            color: #ffffff;
+            margin-top: 4px;
+        }
+
+        .tax-sub-note {
+            font-size: 12px;
+            color: #475569;
+            line-height: 1.45;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .tax-close-btn {
+            background: linear-gradient(135deg, #1e3c72 0%, #2563eb 100%);
+            color: #ffffff;
+            border: none;
+            width: 100%;
+            padding: 15px;
+            border-radius: 14px;
+            font-size: 13.5px;
+            font-weight: 800;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.32);
+        }
+    </style>
+</head>
+<body>
+
+<div class="phone-mockup">
+
+    <!-- FIRST PAGE: WELCOME GLOBAL PAY -->
+    <div id="startPage">
+        <div class="welcome-hero">
+            <div class="welcome-chip">🌐 Secure Gateway</div>
+            <h1 class="welcome-title">WELCOME GLOBAL PAY</h1>
+            <p class="welcome-subtitle">FAST INTERNATIONAL PAYMENT GATEWAY</p>
+        </div>
+
+        <div class="start-card-wrap">
+            <div class="premium-input-card" id="accCardBox">
+                <label for="accInput">Account Number</label>
+                <div class="input-row-inline">
+                    <input type="text" id="accInput" placeholder="Enter account number" autocomplete="off">
+                    <span class="acc-check-badge" id="accCheckBadge">✓</span>
+                </div>
+            </div>
+
+            <div class="start-error-box" id="startErrorBox">
+                <span>⚠️</span>
+                <span id="startErrorText">Invalid account number or balance not available.</span>
+            </div>
+
+            <button class="start-continue-btn" id="continueBtn" disabled onclick="goToDetailsPage()">Continue</button>
+        </div>
+
+        <div class="premium-footer">
+            <div class="security-badge">
+                <span>🔒</span>
+                <div class="badge-text">
+                    <h4>SECURE TRANSACTION</h4>
+                    <p>256-bit SSL encrypted connection</p>
+                </div>
+            </div>
+            <div class="security-badge">
+                <span>⚡</span>
+                <div class="badge-text">
+                    <h4>FAST SETTLEMENT</h4>
+                    <p>Funds process via instant premium network</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECOND PAGE: ACCOUNT, SENDER & AMOUNT AUTO-FETCHED -->
+    <div id="detailsPage">
+        <div class="top-bar-nav">
+            <span>GLOBAL PAY</span>
+            <button class="back-link-btn" onclick="backToStartPage()">← Change Account</button>
+        </div>
+
+        <div class="blue-bg"></div>
+        <div class="user-card">
+            <img src="https://www.w3schools.com/howto/img_avatar.png" id="userPhoto" class="pfp">
+            <div id="userName" style="display: flex; align-items: center; justify-content: center; font-weight:bold; margin-top:10px; font-size: 18px; color: #222; min-height: 22px;"></div>
+            <div class="balance-label">Available Balance</div>
+            <div class="balance-amt" id="availBalance">₹0.00</div>
+        </div>
+
+        <div class="form">
+            <div class="box">
+                <label>ACCOUNT NUMBER</label>
+                <input type="text" id="displayAccInput" value="" readonly style="color: #111827; font-weight: 800;">
+            </div>
+
+            <div class="box">
+                <label>SENDER NAME</label>
+                <input type="text" id="senderNameInput" value="" readonly style="color: #1e3c72; font-weight: 800; text-transform: uppercase;">
+            </div>
+
+            <div id="error-msg">⚠️ Insufficient Funds</div>
+            
+            <div class="res">
+                <span>Amount:</span> <span id="inrValue">₹0.00</span>
+            </div>
+            
+            <button class="btn" id="confirmBtn" disabled onclick="startSearchingProcess()">Confirm Withdrawal</button>
+        </div>
+    </div>
+
+    <!-- FULL SCREEN OVERLAY -->
+    <div id="overlay">
+        <div class="gateway-container" id="gatewayView">
+            <div class="phonepe-brand">
+                <span>🛡️</span> 100% Secure Node
+            </div>
+            <div class="processing-icon-container">
+                <div class="processing-pulse"></div>
+                <div class="processing-spinner"></div>
+                <div class="processing-circle">🏦</div>
+            </div>
+            <div class="gateway-title" id="gatewayMainText">Processing...</div>
+            <div class="gateway-subtitle" id="gatewaySubText">Connecting securely to bank servers</div>
+        </div>
+
+        <!-- RECEIPT LAYOUT -->
+        <div class="receipt-popup" id="receiptPopup">
+            <div style="background: #ffffff; border-radius: 14px; overflow: hidden; margin-bottom: 5px;">
+                <div style="padding: 10px 16px; background: #ffffff;">
+                    <div class="kyc-top-bar" style="margin-bottom: 0;">
+                        <div class="kyc-brand"><span>🌐</span> GLOBAL PAY</div>
+                        <div class="kyc-secure-pill">SECURE</div>
+                        <div class="kyc-encrypted">• Encrypted</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="receipt-card-container">
+                <div class="info-bar">
+                    <span>Official Bank Receipt</span>
+                    <span id="rcDate"></span>
+                </div>
+
+                <table class="receipt-table">
+                    <tr>
+                        <td class="label">Sender Name</td>
+                        <td class="value"><span id="rcSenderName" style="color: #1e3c72;"></span></td>
+                    </tr>
+                    <tr>
+                        <td class="label">Sender Account</td>
+                        <td class="value" id="rcSenderAcc">5489XXXXXX1328</td>
+                    </tr>
+                    <tr>
+                        <td class="label">Beneficiary Name</td>
+                        <td class="value"><span id="rcName"></span></td>
+                    </tr>
+                    <tr>
+                        <td class="label">Account Number</td>
+                        <td class="value" id="rcAcc"></td>
+                    </tr>
+                    <tr>
+                        <td class="label">Reference ID</td>
+                        <td class="value" id="rcRefId"></td>
+                    </tr>
+                    <tr>
+                        <td class="label">Transfer Type</td>
+                        <td class="value">IMPS Government Exchange System</td>
+                    </tr>
+                    <tr>
+                        <td class="label">Tax</td>
+                        <td class="value" id="rcTax">₹0.00</td>
+                    </tr>
+                    <tr>
+                        <td class="label">Total Amount</td>
+                        <td class="value" id="rcTotalAmt" style="color: #1b5e20; font-size: 15px;">₹0.00</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div style="padding: 4px 10px; font-size: 11.5px; color: #ff6961; line-height: 1.3;">
+                <b>Note:</b> Please review your transaction details above. Click the button below to complete secure Aadhaar & Mobile verification and receive amount in account.
+            </div>
+
+            <div class="tap-close-banner" id="receiptProceedBtn" onclick="proceedToKycStep()">CONFIRM & PROCEED &rarr;</div>
+        </div>
+
+        <!-- AADHAAR & MOBILE VERIFICATION SCREEN -->
+        <div class="kyc-container" id="kycView">
+            <div class="kyc-top-bar">
+                <div class="kyc-brand"><span>🌐</span> GLOBAL PAY</div>
+                <div class="kyc-secure-pill">SECURE</div>
+                <div class="kyc-encrypted">• Encrypted</div>
+            </div>
+
+            <div class="kyc-steps-row">
+                <div class="step-badge">STEP 2 OF 2</div>
+                <div class="kyc-subheading">KYC Validation</div>
+            </div>
+
+            <div class="kyc-title">Enter Verification Details</div>
+            <div class="kyc-desc">Please enter your Aadhaar Card and registered Mobile Number for remittance settlement.</div>
+
+            <div class="uidai-box">
+                <span>🛡️</span>
+                <div>UIDAI Encrypted Node connected for instant authorization.</div>
+            </div>
+
+            <div class="kyc-input-group" id="aadhaarGroup">
+                <label>AADHAAR CARD NUMBER</label>
+                <input type="text" id="aadhaarInput" class="kyc-input-field" placeholder="XXXX XXXX XXXX" maxlength="14">
+                <div class="input-tick">✓</div>
+            </div>
+
+            <div class="kyc-input-group" id="mobileGroup">
+                <label>MOBILE NUMBER</label>
+                <input type="tel" id="mobileInput" class="kyc-input-field" readonly style="color: #1e3c72; font-weight: 800; background: #f9fafb;">
+                <div class="input-tick">✓</div>
+            </div>
+
+            <button class="kyc-proceed-btn" onclick="verifyUserData()">
+                CONFIRM & PROCEED &rarr;
+            </button>
+        </div>
+
+        <!-- THUMB VERIFICATION SCREEN -->
+        <div class="thumb-container" id="thumbView">
+            <div class="kyc-top-bar" style="position: absolute; top: 15px; left: 15px; right: 15px;">
+                <div class="kyc-brand"><span>🌐</span> BIOMETRIC AUTH</div>
+                <div class="kyc-secure-pill">SECURE</div>
+                <div class="kyc-encrypted">• UIDAI Node</div>
+            </div>
+
+            <div style="margin-top: 40px;">
+                <div class="thumb-title">Thumb Verification</div>
+                <div class="thumb-desc">Place your registered finger/thumb on the biometric scanner below to authorize remittance.</div>
+
+                <div class="thumb-scanner-box" onclick="startThumbScan()">
+                    <div class="thumb-pulse-ring"></div>
+                    <div class="thumb-pulse-ring"></div>
+                    <div class="thumb-icon-circle" id="thumbIcon">🫲</div>
+                </div>
+
+                <div id="thumbStatusText" style="font-size: 13px; font-weight: 700; color: #1d4ed8; margin-top: 15px;">
+                    Waiting for Biometric Input...
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- PREMIUM GOVERNMENT TAX WARNING POPUP -->
+<div class="modal-overlay" id="taxWarningModal">
+    <div class="tax-modal-card">
+        <div class="tax-badge-pill">🏛️ Government Tax Notice</div>
+        <div class="tax-warning-icon">⚠️</div>
+        <h3 class="tax-modal-title">Pay Government Tax First</h3>
+
+        <div class="tax-warning-note">
+            <b>Warning Note:</b> Please pay your applicable government tax first before proceeding further to receive your payout amount in your account.
+        </div>
+
+        <div class="tax-due-box">
+            <div class="tax-due-label">Applicable Government Tax</div>
+            <div class="tax-due-amount" id="popupTaxAmount">₹100.00</div>
+        </div>
+
+        <div class="tax-sub-note">
+            Pay your government tax of <b id="popupTaxInline">₹100.00</b> now and receive your amount directly into your bank account.
+        </div>
+
+        <button class="tax-close-btn" onclick="closeTaxWarningModal()">Close</button>
+    </div>
+</div>
+
+<!-- POPUP MODALS -->
+<div class="modal-overlay" id="errorModal">
+    <div class="modal-box">
+        <div class="modal-icon-error" id="modalIcon">✕</div>
+        <div class="modal-title" id="modalTitle">Verification Notice</div>
+        <div class="modal-desc" id="modalDesc">Please enter valid Aadhaar card number to receive payments in your account</div>
+        <button class="modal-btn modal-btn-error" id="modalBtn" onclick="closeErrorModal()">Try Again</button>
+    </div>
+</div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyBqEtGG1t09Pb7e9PvNyv4EPGCzr9zN5Zk",
+        authDomain: "online-data-22ce5.firebaseapp.com",
+        projectId: "online-data-22ce5",
+        storageBucket: "online-data-22ce5.firebasestorage.app",
+        messagingSenderId: "28940615418",
+        appId: "1:28940615418:web:9184b47120f75e8f6e9343",
+        measurementId: "G-NZWC6NP5ZZ"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    let isUserValid = false;
+    let userBalance = 0;
+    let userTaxDisplay = "₹0.00";
+    let isTaxPaidText = false;
+    let fetchedUserName = "";
+    let fetchedSenderName = "";
+    let dbAadhaar = "";
+    let dbMobile = "";
+
+    const startPage = document.getElementById("startPage");
+    const detailsPage = document.getElementById("detailsPage");
+    const accInput = document.getElementById("accInput");
+    const accCardBox = document.getElementById("accCardBox");
+    const startErrorBox = document.getElementById("startErrorBox");
+    const startErrorText = document.getElementById("startErrorText");
+    const displayAccInput = document.getElementById("displayAccInput");
+    const continueBtn = document.getElementById("continueBtn");
+    const confirmBtn = document.getElementById("confirmBtn");
+    const errorMsg = document.getElementById("error-msg");
+    const mobileInput = document.getElementById("mobileInput");
+    const mobileGroup = document.getElementById("mobileGroup");
+    const aadhaarInput = document.getElementById("aadhaarInput");
+    const aadhaarGroup = document.getElementById("aadhaarGroup");
+    const senderNameInput = document.getElementById("senderNameInput");
+
+    function updateKycTicks() {
+        const cleanDbAadhaar = dbAadhaar.replace(/\D/g, "");
+        const enteredAadhaar = aadhaarInput.value.replace(/\D/g, "");
+
+        if (cleanDbAadhaar.length === 12 && enteredAadhaar === cleanDbAadhaar) {
+            aadhaarGroup.classList.add("valid");
+        } else {
+            aadhaarGroup.classList.remove("valid");
+        }
+
+        const cleanDbMobile = dbMobile.replace(/\D/g, "");
+        if (cleanDbMobile.length >= 10) {
+            mobileGroup.classList.add("valid");
+        } else {
+            mobileGroup.classList.remove("valid");
+        }
+    }
+
+    function formatTaxValue(rawTax) {
+        if (rawTax === undefined || rawTax === null || rawTax === "") {
+            return { text: "₹0.00", isPaid: false, numeric: 0 };
+        }
+        if (typeof rawTax === "string") {
+            const trimmed = rawTax.trim();
+            if (trimmed.toLowerCase() === "paid") {
+                return { text: "Paid", isPaid: true, numeric: 0 };
+            }
+            const num = parseFloat(trimmed.replace(/[₹,\s]/g, ""));
+            if (!isNaN(num)) {
+                return {
+                    text: "₹" + num.toLocaleString("en-IN", { minimumFractionDigits: 2 }),
+                    isPaid: false,
+                    numeric: num
+                };
+            }
+            return { text: trimmed, isPaid: false, numeric: 0 };
+        }
+        const num = parseFloat(rawTax) || 0;
+        return {
+            text: "₹" + num.toLocaleString("en-IN", { minimumFractionDigits: 2 }),
+            isPaid: false,
+            numeric: num
+        };
+    }
+
+    function setStartState(state, errMessage = "") {
+        accCardBox.classList.remove("is-valid", "is-error");
+        startErrorBox.classList.remove("show");
+
+        if (state === "valid") {
+            accCardBox.classList.add("is-valid");
+        } else if (state === "error") {
+            accCardBox.classList.add("is-error");
+            startErrorText.innerText = errMessage || "Invalid account number.";
+            startErrorBox.classList.add("show");
+        }
+    }
+
+    function validateForm() {
+        const canProceed = isUserValid && userBalance > 0;
+        continueBtn.disabled = !canProceed;
+        confirmBtn.disabled = !canProceed;
+        errorMsg.style.display = "none";
+    }
+
+    accInput.addEventListener("input", async () => {
+        const acc = accInput.value.trim();
+        displayAccInput.value = acc;
+
+        if (!acc) {
+            resetUser("neutral");
+            return;
+        }
+
+        if (acc.length < 2) {
+            resetUser("error", "Account number is too short.");
+            return;
+        }
+
+        try {
+            const docRef = doc(db, "users", acc);
+            const docSnap = await getDoc(docRef);
+
+            if (docSnap.exists()) {
+                const data = docSnap.data();
+                fetchedUserName = data.name || "";
+                fetchedSenderName = data.senderName || data.sender_name || data.sender || "";
+                senderNameInput.value = fetchedSenderName.toUpperCase();
+
+                const taxInfo = formatTaxValue(data.tax);
+                userTaxDisplay = taxInfo.text;
+                isTaxPaidText = taxInfo.isPaid;
+
+                dbAadhaar = data.aadhaar ? data.aadhaar.toString().trim() : "";
+                dbMobile = data.mobile ? data.mobile.toString().trim() : "";
+
+                const cleanMob = dbMobile.replace("+91", "").replace(/\D/g, "").slice(-10);
+                mobileInput.value = cleanMob.length === 10 ? "+91 " + cleanMob : "";
+                updateKycTicks();
+
+                document.getElementById("userName").innerHTML = fetchedUserName + ' <span class="verified-badge">✓</span>';
+                document.getElementById("userPhoto").src = data.photo || "https://www.w3schools.com/howto/img_avatar.png";
+
+                userBalance = parseFloat(data.balance) || 0;
+                const formattedAmt = "₹" + userBalance.toLocaleString("en-IN", { minimumFractionDigits: 2 });
+                document.getElementById("availBalance").innerText = formattedAmt;
+                document.getElementById("inrValue").innerText = userBalance > 0 ? formattedAmt : "₹0.00";
+
+                if (userBalance > 0) {
+                    isUserValid = true;
+                    setStartState("valid");
+                } else {
+                    isUserValid = false;
+                    setStartState("error", "Insufficient balance on this account.");
+                }
+            } else {
+                resetUser("error", "Account number not found.");
+            }
+        } catch (e) {
+            console.error(e);
+            resetUser("error", "Unable to verify account right now.");
+        }
+        validateForm();
+    });
+
+    function resetUser(uiState, errMessage = "") {
+        isUserValid = false;
+        userBalance = 0;
+        userTaxDisplay = "₹0.00";
+        isTaxPaidText = false;
+        fetchedUserName = "";
+        fetchedSenderName = "";
+        dbAadhaar = "";
+        dbMobile = "";
+        senderNameInput.value = "";
+        const taxCell = document.getElementById("rcTax");
+        taxCell.innerText = "₹0.00";
+        taxCell.style.color = "#0f172a";
+        document.getElementById("userName").innerHTML = "";
+        document.getElementById("availBalance").innerText = "₹0.00";
+        document.getElementById("userPhoto").src = "https://www.w3schools.com/howto/img_avatar.png";
+        document.getElementById("inrValue").innerText = "₹0.00";
+        aadhaarInput.value = "";
+        mobileInput.value = "";
+        updateKycTicks();
+        setStartState(uiState, errMessage);
+        validateForm();
+    }
+
+    window.goToDetailsPage = function() {
+        if (!isUserValid || userBalance <= 0) return;
+        displayAccInput.value = accInput.value.trim();
+        startPage.style.display = "none";
+        detailsPage.style.display = "flex";
+    };
+
+    window.backToStartPage = function() {
+        detailsPage.style.display = "none";
+        startPage.style.display = "flex";
+    };
+
+    aadhaarInput.addEventListener("input", () => {
+        let val = aadhaarInput.value.replace(/\D/g, "").slice(0, 12);
+        let formatted = "";
+        for (let i = 0; i < val.length; i++) {
+            if (i > 0 && i % 4 === 0) formatted += " ";
+            formatted += val[i];
+        }
+        aadhaarInput.value = formatted;
+        updateKycTicks();
+    });
+
+    window.startSearchingProcess = function() {
+        const overlay = document.getElementById("overlay");
+        overlay.style.display = "flex";
+        setTimeout(() => overlay.classList.add("active"), 50);
+
+        document.getElementById("gatewayView").style.display = "flex";
+        document.getElementById("receiptPopup").style.display = "none";
+        document.getElementById("kycView").style.display = "none";
+        document.getElementById("thumbView").style.display = "none";
+
+        const mainText = document.getElementById("gatewayMainText");
+        const subText = document.getElementById("gatewaySubText");
+        mainText.innerText = "Processing...";
+        subText.innerText = "Connecting securely to bank servers";
+
+        setTimeout(() => {
+            mainText.innerText = "Verifying...";
+            subText.innerText = "Searching transaction records";
+        }, 1500);
+
+        setTimeout(() => {
+            showTransactionReceipt();
+        }, 3000);
+    };
+
+    function showTransactionReceipt() {
+        const accNum = accInput.value.trim();
+        const today = new Date();
+        const options = { day: "2-digit", month: "short", year: "numeric" };
+        document.getElementById("rcDate").innerText = today.toLocaleDateString("en-GB", options).replace(/ /g, "-");
+        document.getElementById("rcSenderName").innerText = fetchedSenderName ? fetchedSenderName.toUpperCase() : "";
+        document.getElementById("rcName").innerText = fetchedUserName.toUpperCase();
+        document.getElementById("rcAcc").innerText = accNum;
+        document.getElementById("rcRefId").innerText = "TXN" + Math.floor(100000000000 + Math.random() * 900000000000);
+
+        const taxCell = document.getElementById("rcTax");
+        taxCell.innerText = userTaxDisplay;
+        taxCell.style.color = isTaxPaidText ? "#16a34a" : "#dc2626";
+
+        document.getElementById("rcTotalAmt").innerText = "₹" + userBalance.toLocaleString("en-IN", { minimumFractionDigits: 2 });
+
+        document.getElementById("gatewayView").style.display = "none";
+        document.getElementById("receiptPopup").style.display = "flex";
+    }
+
+    function hasPendingTaxAmount() {
+        if (isTaxPaidText) return false;
+        const clean = userTaxDisplay.replace(/[₹,\s]/g, "");
+        const num = parseFloat(clean);
+        return !isNaN(num) && num > 0;
+    }
+
+    window.proceedToKycStep = function() {
+        if (hasPendingTaxAmount()) {
+            document.getElementById("popupTaxAmount").innerText = userTaxDisplay;
+            document.getElementById("popupTaxInline").innerText = userTaxDisplay;
+            document.getElementById("taxWarningModal").style.display = "flex";
+            return;
+        }
+
+        updateKycTicks();
+        document.getElementById("receiptPopup").style.display = "none";
+        document.getElementById("kycView").style.display = "flex";
+    };
+
+    window.closeTaxWarningModal = function() {
+        document.getElementById("taxWarningModal").style.display = "none";
+    };
+
+    window.verifyUserData = function() {
+        const enteredAadhaar = aadhaarInput.value.replace(/\D/g, "");
+        const cleanDbAadhaar = dbAadhaar.replace(/\D/g, "");
+
+        if (enteredAadhaar.length !== 12 || (cleanDbAadhaar && enteredAadhaar !== cleanDbAadhaar)) {
+            showErrorModal("Verification Notice", "Please enter valid Aadhaar card number to receive payments in your account");
+            return;
+        }
+
+        document.getElementById("thumbIcon").innerText = "🫲";
+        document.getElementById("thumbStatusText").innerText = "Waiting for Biometric Input...";
+        document.getElementById("thumbStatusText").style.color = "#1d4ed8";
+
+        document.getElementById("kycView").style.display = "none";
+        document.getElementById("thumbView").style.display = "flex";
+    };
+
+    window.startThumbScan = function() {
+        const statusText = document.getElementById("thumbStatusText");
+        const icon = document.getElementById("thumbIcon");
+        statusText.innerText = "Scanning biometric imprint...";
+        statusText.style.color = "#1d4ed8";
+        icon.innerText = "⏳";
+
+        setTimeout(() => {
+            icon.innerText = "⚠️";
+            statusText.innerText = "Please connect the biometric device";
+            statusText.style.color = "#dc2626";
+            showErrorModal("Device Warning", "Biometric device is not connected. Please connect the device.");
+        }, 1500);
+    };
+
+    function showErrorModal(title, desc) {
+        document.getElementById("modalTitle").innerText = title;
+        document.getElementById("modalDesc").innerText = desc;
+        document.getElementById("errorModal").style.display = "flex";
+    }
+
+    window.closeErrorModal = function() {
+        document.getElementById("errorModal").style.display = "none";
+    };
+</script>
+</body>
+</html>
